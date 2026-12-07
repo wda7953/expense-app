@@ -513,18 +513,8 @@
         await API.apiPost('addRecord', payload);
         showToast('✅ 已儲存！');
         clientId = API.genClientId();   // 這筆成功了，下一筆換新 id（真的要記兩筆一樣的也不會被誤併）
-        setTimeout(() => {
-          document.getElementById('amount').value = '';
-          document.getElementById('note').value   = '';
-          if (document.getElementById('olan_amount'))
-            document.getElementById('olan_amount').value = '';
-          if (document.getElementById('wei_amount'))
-            document.getElementById('wei_amount').value  = '';
-          if (document.getElementById('proj_category'))
-            document.getElementById('proj_category').value = '';
-          document.getElementById('twdPreview') && (document.getElementById('twdPreview').textContent = '');
-          btn.disabled = false; btn.textContent = '儲存';
-        }, 800);
+        // 存檔成功：顯示 toast 後導回首頁（總覽），讓使用者立即看到剛記的那筆
+        setTimeout(() => { location.href = 'index.html'; }, 800);
       } catch (e) {
         showToast('❌ 儲存失敗');
         btn.disabled = false; btn.textContent = '儲存';
